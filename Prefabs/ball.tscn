@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://bhdjcdh4bs1f6"]
+
+[ext_resource type="Script" uid="uid://s5aaqxgseady" path="res://Scripts/ball.gd" id="1_8a2hy"]
+[ext_resource type="Script" uid="uid://wigw4w5lop6o" path="res://Scripts/direction_arrow.gd" id="2_n88cj"]
+
+[sub_resource type="Gradient" id="Gradient_7mycd"]
+offsets = PackedFloat32Array(0.99, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_272bh"]
+gradient = SubResource("Gradient_7mycd")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8a2hy"]
+radius = 32.01562
+
+[node name="Ball" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_8a2hy")
+velocity_mult = 2
+deceleration = 900
+max_arrow_dist = 300
+
+[node name="Circle" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_272bh")
+
+[node name="DirectionArrow" type="Node2D" parent="."]
+script = ExtResource("2_n88cj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8a2hy")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_8a2hy")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_input_event"]

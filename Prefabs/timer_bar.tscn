@@ -1,0 +1,97 @@
+[gd_scene load_steps=9 format=3 uid="uid://coyoy3sqk5b7x"]
+
+[ext_resource type="Script" uid="uid://ux6n51mycgmo" path="res://Scripts/timer_bar.gd" id="1_4kpym"]
+
+[sub_resource type="Gradient" id="Gradient_g0c7d"]
+offsets = PackedFloat32Array(0.49333334, 0.78)
+colors = PackedColorArray(0.14117648, 0.3372549, 0.5647059, 1, 0.1428813, 0.33894727, 0.56465614, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4kpym"]
+gradient = SubResource("Gradient_g0c7d")
+
+[sub_resource type="Gradient" id="Gradient_qbqba"]
+offsets = PackedFloat32Array(0.27, 0.77)
+colors = PackedColorArray(0, 0.1837003, 0.99999946, 1, 0, 0.18431373, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yjuvn"]
+gradient = SubResource("Gradient_qbqba")
+
+[sub_resource type="Animation" id="Animation_fliuv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fill:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(576.00006, 32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fill:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(18.000002, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ux1uj"]
+resource_name = "countdown"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fill:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(576.00006, 32), Vector2(0, 32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fill:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(18.000002, 1), Vector2(0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ajwwn"]
+_data = {
+&"RESET": SubResource("Animation_fliuv"),
+&"countdown": SubResource("Animation_ux1uj")
+}
+
+[node name="TimerBar" type="Node2D"]
+scale = Vector2(1, 0.5)
+script = ExtResource("1_4kpym")
+
+[node name="Full" type="Sprite2D" parent="."]
+position = Vector2(576, 32)
+scale = Vector2(18, 1)
+texture = SubResource("GradientTexture2D_4kpym")
+
+[node name="Fill" type="Sprite2D" parent="."]
+position = Vector2(576.00006, 32)
+scale = Vector2(18.000002, 1)
+texture = SubResource("GradientTexture2D_yjuvn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ajwwn")
+}

@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://ccrrnljilel84"]
+
+[ext_resource type="Script" uid="uid://bslex3ea8ebqr" path="res://Scripts/restart.gd" id="1_hvx47"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oobcb"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvx47"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4wli"]
+bg_color = Color(0.3366076, 0.33660764, 0.33660752, 1)
+
+[node name="Level7" type="Node2D"]
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_oobcb")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 320.0
+offset_top = 192.0
+offset_right = 832.0
+offset_bottom = 256.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "End of Game"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 320.0
+offset_top = 256.0
+offset_right = 832.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "Thank You for Playing"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+offset_left = 488.0
+offset_top = 448.0
+offset_right = 664.0
+offset_bottom = 490.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_hvx47")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m4wli")
+text = "Restart"
+script = ExtResource("1_hvx47")
+
+[connection signal="button_down" from="Button" to="Button" method="_on_button_down"]

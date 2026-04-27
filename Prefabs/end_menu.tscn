@@ -1,0 +1,97 @@
+[gd_scene load_steps=7 format=3 uid="uid://cslpj6agb067a"]
+
+[ext_resource type="Script" uid="uid://dtvt7xpx3djl" path="res://Scripts/end_menu.gd" id="1_uie5b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icwtf"]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4udjy"]
+bg_color = Color(0.56696695, 0.5669665, 0.5669666, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uie5b"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q8ydm"]
+bg_color = Color(0.29954746, 0.29954746, 0.29954743, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_4udjy"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_4udjy")
+Button/styles/normal = SubResource("StyleBoxFlat_uie5b")
+Button/styles/pressed = SubResource("StyleBoxFlat_q8ydm")
+
+[node name="EndMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 384.0
+script = ExtResource("1_uie5b")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 384.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_icwtf")
+
+[node name="Shots" type="Label" parent="."]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 64.0
+offset_right = 512.0
+offset_bottom = 119.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Shots:"
+
+[node name="Time" type="Label" parent="."]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 512.0
+offset_bottom = 183.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Time:"
+
+[node name="TryAgain" type="Button" parent="."]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 256.0
+offset_right = 268.0
+offset_bottom = 303.0
+theme = SubResource("Theme_4udjy")
+theme_override_font_sizes/font_size = 24
+text = "Try Again"
+
+[node name="NextLevel" type="Button" parent="."]
+z_index = 3
+layout_mode = 0
+offset_left = 376.0
+offset_top = 256.0
+offset_right = 516.0
+offset_bottom = 303.0
+theme = SubResource("Theme_4udjy")
+theme_override_font_sizes/font_size = 24
+text = "Next Level"
+
+[connection signal="button_down" from="TryAgain" to="." method="_on_button_button_down"]
+[connection signal="button_down" from="NextLevel" to="." method="_on_next_level_button_down"]

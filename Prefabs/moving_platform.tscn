@@ -1,0 +1,81 @@
+[gd_scene load_steps=8 format=3 uid="uid://bmwwccydlgdpf"]
+
+[ext_resource type="Script" uid="uid://boch5inl4v1gu" path="res://Scripts/moving_platform.gd" id="1_vvyo4"]
+[ext_resource type="Texture2D" uid="uid://dokkw578tunnh" path="res://Sprites/color.png" id="2_anqd2"]
+
+[sub_resource type="Curve2D" id="Curve2D_o4efa"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tdwu5"]
+size = Vector2(16, 16)
+
+[sub_resource type="Animation" id="Animation_anqd2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_vvyo4"]
+resource_name = "move"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tdwu5"]
+_data = {
+&"RESET": SubResource("Animation_anqd2"),
+&"move": SubResource("Animation_vvyo4")
+}
+
+[node name="MovingPlatform" type="Path2D"]
+scale = Vector2(2, 2)
+curve = SubResource("Curve2D_o4efa")
+script = ExtResource("1_vvyo4")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="."]
+rotation = 1.5707964
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="PathFollow2D"]
+remote_path = NodePath("../../AnimatableBody2D")
+update_rotation = false
+update_scale = false
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="."]
+rotation = 1.5707964
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D"]
+texture = ExtResource("2_anqd2")
+hframes = 4
+vframes = 2
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
+shape = SubResource("RectangleShape2D_tdwu5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_tdwu5")
+}
+autoplay = "move"

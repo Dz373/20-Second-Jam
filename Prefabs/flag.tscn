@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://cnxrua4wnoj6m"]
+
+[ext_resource type="Script" uid="uid://jgj6st161dhb" path="res://Scripts/flag.gd" id="1_pcq0l"]
+[ext_resource type="Texture2D" uid="uid://wstdqme7xqir" path="res://Sprites/flag.png" id="2_bh7qt"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bh7qt"]
+radius = 2.0
+height = 10.0
+
+[node name="Flag" type="Node2D"]
+scale = Vector2(4, 4)
+script = ExtResource("1_pcq0l")
+
+[node name="Hole" type="Sprite2D" parent="."]
+texture = ExtResource("2_bh7qt")
+hframes = 2
+
+[node name="Flag" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("2_bh7qt")
+hframes = 2
+frame = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 4)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_bh7qt")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
